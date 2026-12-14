@@ -1,0 +1,1469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExploreX - Travel & Adventure</title>
+    <style>
+        
+/* =================================
+   1. UNIVERSAL RESET & BOX MODEL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #263238;
+    background: #ffffff;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =================================
+   2. NAVIGATION BAR - FLEXBOX
+================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 8%;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #eeeeee;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: #172c45;
+}
+
+.logo span,
+.footer-about span {
+    color: #ff7b36;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #444;
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #ff7b36;
+}
+
+.nav-links a:focus {
+    outline: 2px solid #ff7b36;
+    outline-offset: 5px;
+}
+
+.nav-btn {
+    background: #ff7b36;
+    color: white;
+
+    padding: 12px 22px;
+
+    border-radius: 25px;
+
+    transition: 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: #e45e1d;
+    transform: translateY(-3px);
+}
+
+
+/* =================================
+   3. HERO SECTION - FLEXBOX
+================================= */
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+
+    padding: 80px 8%;
+
+    background: linear-gradient(
+        120deg,
+        #eaf6ff,
+        #fff0e5
+    );
+
+    overflow: hidden;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-tag {
+    display: inline-block;
+
+    background: #ffe2cf;
+    color: #e45e1d;
+
+    padding: 9px 16px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    font-size: 55px;
+    line-height: 1.2;
+
+    color: #172c45;
+
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #ff7b36;
+}
+
+.hero-content p {
+    color: #667788;
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    max-width: 480px;
+
+    margin-bottom: 30px;
+}
+
+
+/* Hero Buttons */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.primary-btn {
+    background: #ff7b36;
+    color: white;
+
+    padding: 15px 23px;
+
+    border-radius: 30px;
+
+    transition: all 0.3s ease;
+}
+
+.primary-btn:hover {
+    background: #e45e1d;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(255,123,54,0.3);
+}
+
+.secondary-btn {
+    color: #172c45;
+
+    padding: 14px 22px;
+
+    border: 2px solid #172c45;
+    border-radius: 30px;
+
+    transition: 0.3s ease;
+}
+
+.secondary-btn:hover {
+    background: #172c45;
+    color: white;
+}
+
+
+/* Travel Statistics */
+
+.travel-stats {
+    display: flex;
+    gap: 40px;
+
+    margin-top: 45px;
+}
+
+.travel-stats h3 {
+    color: #ff7b36;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.travel-stats p {
+    font-size: 12px;
+    margin: 0;
+}
+
+
+/* Hero Image */
+
+.hero-image {
+    flex: 1;
+    position: relative;
+    text-align: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 480px;
+    height: 420px;
+
+    object-fit: cover;
+
+    border-radius: 180px 180px 30px 30px;
+
+    border: 8px solid white;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+
+    animation: floating 4s ease-in-out infinite;
+}
+
+
+/* Floating Card */
+
+.floating-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+
+    background: white;
+
+    padding: 15px 20px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+
+    animation: floating 4s ease-in-out infinite;
+}
+
+.floating-card span {
+    font-size: 30px;
+    color: #ff7b36;
+}
+
+.floating-card h4 {
+    font-size: 14px;
+}
+
+.floating-card p {
+    font-size: 11px;
+    color: #777;
+    margin-top: 5px;
+}
+
+
+/* Animation */
+
+@keyframes floating {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-92px);
+    }
+   100%{
+    transform: translateY(0);
+   }
+}
+
+
+/* =================================
+   4. DESTINATIONS SECTION
+================================= */
+
+.destinations {
+    padding: 80px 8%;
+    background: #ffffff;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading > span {
+    color: #ff7b36;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    color: #172c45;
+
+    margin-top: 12px;
+    margin-bottom: 15px;
+
+    position: relative;
+    display: inline-block;
+}
+
+
+/* Pseudo-element: Heading Underline */
+
+.section-heading h2::after {
+    content: "";
+
+    width: 60px;
+    height: 4px;
+
+    background: linear-gradient(
+        to right,
+        #ff7b36,
+        #ffc371
+    );
+
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 10px;
+}
+
+.section-heading p {
+    color: #777;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+
+/* Destination Cards Container */
+
+.destination-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+
+    gap: 25px;
+}
+
+
+/* Destination Card */
+
+.destination-card {
+    width: 300px;
+
+    background: white;
+
+    border: 1px solid #eeeeee;
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+
+    transition: all 0.4s ease;
+}
+
+
+/* Pseudo-class: Hover */
+
+.destination-card:hover {
+    transform: translateY(-12px);
+
+    box-shadow: 0 18px 35px rgba(0,0,0,0.15);
+
+    border-color: #ff7b36;
+}
+
+
+/* Pseudo-class: nth-child */
+
+.destination-card:nth-child(2) {
+    border: 2px solid #ffb58d;
+}
+
+
+/* Image Wrapper */
+
+.image-wrapper {
+    height: 210px;
+    position: relative;
+    overflow: hidden;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+
+/* Image Zoom Effect */
+
+.destination-card:hover img {
+    transform: scale(1.1);
+}
+
+
+/* Pseudo-element: Card Decoration */
+
+.destination-card:first-child .image-wrapper::after {
+    content: "★";
+
+    position: absolute;
+    top: 15px;
+    right: 15px;
+
+    background: white;
+    color: #ff7b36;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+}
+
+
+/* Destination Tag */
+
+.destination-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+
+    background: #ff7b36;
+    color: white;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+}
+
+
+/* Card Content */
+
+.card-content {
+    padding: 20px;
+}
+
+.location {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 11px;
+    color: #777;
+
+    margin-bottom: 15px;
+}
+
+.location span:last-child {
+    color: #e99b18;
+    font-weight: bold;
+}
+
+.card-content h3 {
+    font-size: 22px;
+    color: #172c45;
+
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #777;
+
+    margin-bottom: 20px;
+}
+
+
+/* Price and Button */
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-top: 1px solid #eeeeee;
+
+    padding-top: 15px;
+}
+
+.price small {
+    color: #999;
+    font-size: 11px;
+}
+
+.price h3 {
+    color: #ff7b36;
+    font-size: 20px;
+    margin-top: 5px;
+}
+
+.card-btn {
+    background: #172c45;
+    color: white;
+
+    padding: 10px 13px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    transition: 0.3s ease;
+}
+
+.card-btn:hover {
+    background: #ff7b36;
+    transform: scale(1.08);
+}
+
+
+/* =================================
+   5. FEATURES SECTION
+================================= */
+
+.features {
+    padding: 75px 8%;
+    background: #f5f9fc;
+}
+
+.feature-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+
+    gap: 25px;
+}
+
+.feature-card {
+    flex: 1;
+    min-width: 220px;
+
+    background: white;
+
+    text-align: center;
+
+    padding: 35px 25px;
+
+    border: 1px solid #eeeeee;
+    border-radius: 15px;
+
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #ff7b36;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.feature-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #fff0e5;
+
+    border-radius: 50%;
+
+    margin: 0 auto 20px;
+
+    font-size: 28px;
+
+    transition: 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    background: #ff7b36;
+    transform: rotate(10deg);
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+    color: #172c45;
+}
+
+.feature-card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =================================
+   6. SPECIAL OFFER SECTION
+================================= */
+
+.offer {
+    position: relative;
+
+    margin: 70px 8%;
+
+    padding: 65px 35px;
+
+    text-align: center;
+
+    color: white;
+
+    background: linear-gradient(
+        120deg,
+        #ff7b36,
+        #ff512f,
+        #dd2476
+    );
+
+    border-radius: 25px;
+
+    overflow: hidden;
+}
+
+
+/* Pseudo-element: Decorative Circle */
+
+.offer::before {
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    border: 30px solid rgba(255,255,255,0.15);
+
+    border-radius: 50%;
+
+    top: -100px;
+    left: -70px;
+}
+
+
+/* Another Decorative Circle */
+
+.offer::after {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    background: rgba(255,255,255,0.1);
+
+    border-radius: 50%;
+
+    bottom: -100px;
+    right: -40px;
+}
+
+.offer-content {
+    position: relative;
+    z-index: 1;
+}
+
+.offer-label {
+    display: inline-block;
+
+    background: rgba(255,255,255,0.2);
+
+    padding: 8px 15px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.offer-content h2 {
+    font-size: 38px;
+    margin: 20px 0;
+}
+
+.offer-content p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.offer-btn {
+    display: inline-block;
+
+    background: white;
+    color: #ff512f;
+
+    padding: 14px 25px;
+
+    border-radius: 30px;
+
+    font-weight: bold;
+
+    transition: all 0.3s ease;
+}
+
+.offer-btn:hover {
+    transform: scale(1.1);
+    background: #172c45;
+    color: white;
+}
+
+
+/* =================================
+   7. NEWSLETTER SECTION
+================================= */
+
+.newsletter {
+    text-align: center;
+
+    padding: 60px 20px;
+
+    background: linear-gradient(
+        120deg,
+        #eaf6ff,
+        #fff1e6
+    );
+}
+
+.newsletter h2 {
+    color: #172c45;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.newsletter p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.newsletter-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+
+    max-width: 500px;
+
+    margin: auto;
+}
+
+.newsletter-form input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 14px 18px;
+
+    border: 1px solid #dddddd;
+    border-radius: 25px;
+
+    outline: none;
+
+    transition: border 0.3s ease;
+}
+
+.newsletter-form input:focus {
+    border: 2px solid #ff7b36;
+}
+
+.newsletter-form button {
+    background: #ff7b36;
+    color: white;
+
+    border: none;
+
+    padding: 14px 22px;
+
+    border-radius: 25px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.newsletter-form button:hover {
+    background: #e45e1d;
+    transform: translateY(-3px);
+}
+
+
+/* =================================
+   8. FOOTER
+================================= */
+
+.footer {
+    background: #172c45;
+    color: white;
+
+    padding: 55px 8% 20px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    flex-wrap: wrap;
+
+    gap: 40px;
+
+    padding-bottom: 35px;
+}
+
+.footer-about {
+    max-width: 300px;
+}
+
+.footer-about h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.footer-about p {
+    color: #b9c5d2;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links h3 {
+    margin-bottom: 10px;
+    color: #ff9a61;
+}
+
+.footer-links a,
+.footer-links p {
+    color: #b9c5d2;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #ff9a61;
+}
+
+.copyright {
+    text-align: center;
+
+    border-top: 1px solid #3b5066;
+
+    padding-top: 20px;
+
+    color: #b9c5d2;
+    font-size: 13px;
+}
+
+
+/* =================================
+   9. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    /* Navbar */
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+
+        justify-content: center;
+        flex-wrap: wrap;
+
+        gap: 15px;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+
+        padding: 55px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .travel-stats {
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .hero-image img {
+        height: 320px;
+        max-width: 350px;
+    }
+
+    .floating-card {
+        left: 5px;
+        bottom: 15px;
+    }
+
+
+    /* Destinations */
+
+    .destination-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .destination-card {
+        width: 100%;
+        max-width: 380px;
+    }
+
+
+    /* Features */
+
+    .feature-container {
+        flex-direction: column;
+    }
+
+
+    /* Offer */
+
+    .offer-content h2 {
+        font-size: 28px;
+    }
+
+
+    /* Footer */
+
+    .footer-content {
+        flex-direction: column;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .nav-btn {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .travel-stats {
+        gap: 15px;
+    }
+
+    .travel-stats h3 {
+        font-size: 20px;
+    }
+
+    .travel-stats p {
+        font-size: 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .offer {
+        margin: 40px 5%;
+        padding: 50px 20px;
+    }
+
+    .offer-content h2 {
+        font-size: 25px;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-form input,
+    .newsletter-form button {
+        width: 100%;
+    }
+
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <h2 class="logo">Explore<span>X</span></h2>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#packages">Packages</a>
+            <a href="#about">About Us</a>
+        </nav>
+
+        <a href="#destinations" class="nav-btn">
+            Explore Now
+        </a>
+
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">EXPLORE THE WORLD</span>
+
+            <h1>
+                Discover Your
+                <span>Next Adventure</span>
+            </h1>
+
+            <p>
+                Explore beautiful destinations, experience
+                new cultures and create unforgettable memories
+                with ExploreX.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#destinations" class="primary-btn">
+                    Explore Destinations →
+                </a>
+
+                <a href="#packages" class="secondary-btn">
+                    View Packages
+                </a>
+            </div>
+
+            <div class="travel-stats">
+                <div>
+                    <h3>50+</h3>
+                    <p>Destinations</p>
+                </div>
+
+                <div>
+                    <h3>10K+</h3>
+                    <p>Happy Travelers</p>
+                </div>
+
+                <div>
+                    <h3>4.9</h3>
+                    <p>Customer Rating</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900"
+                alt="Beautiful mountain landscape">
+
+            <div class="floating-card">
+                <span>✈</span>
+                <div>
+                    <h4>Adventure Awaits</h4>
+                    <p>Start your journey today!</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Destinations Section -->
+    <section class="destinations" id="destinations">
+
+        <div class="section-heading">
+
+            <span>EXPLORE PLACES</span>
+
+            <h2>Popular Destinations</h2>
+
+            <p>
+                Discover some of the most beautiful places
+                and plan your next journey.
+            </p>
+
+        </div>
+
+
+        <div class="destination-container">
+
+            <!-- Card 1 -->
+            <div class="destination-card">
+
+                <div class="image-wrapper">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=700"
+                        alt="Manali">
+
+                    <span class="destination-tag">Popular</span>
+
+                </div>
+
+                <div class="card-content">
+
+                    <div class="location">
+                        <span>📍 Himachal Pradesh</span>
+                        <span>★ 4.9</span>
+                    </div>
+
+                    <h3>Manali</h3>
+
+                    <p>
+                        Experience beautiful mountains,
+                        snow-covered valleys and adventure.
+                    </p>
+
+                    <div class="card-bottom">
+
+                        <div class="price">
+                            <small>Starting from</small>
+                            <h3>₹5,999</h3>
+                        </div>
+
+                        <a href="#packages" class="card-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Card 2 -->
+            <div class="destination-card">
+
+                <div class="image-wrapper">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=700"
+                        alt="Goa">
+
+                    <span class="destination-tag">Trending</span>
+
+                </div>
+
+                <div class="card-content">
+
+                    <div class="location">
+                        <span>📍 Goa, India</span>
+                        <span>★ 4.8</span>
+                    </div>
+
+                    <h3>Goa</h3>
+
+                    <p>
+                        Enjoy beautiful beaches, water sports
+                        and amazing sunsets.
+                    </p>
+
+                    <div class="card-bottom">
+
+                        <div class="price">
+                            <small>Starting from</small>
+                            <h3>₹7,499</h3>
+                        </div>
+
+                        <a href="#packages" class="card-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Card 3 -->
+            <div class="destination-card">
+
+                <div class="image-wrapper">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?w=700"
+                        alt="Jaipur">
+
+                    <span class="destination-tag">Best Seller</span>
+
+                </div>
+
+                <div class="card-content">
+
+                    <div class="location">
+                        <span>📍 Rajasthan, India</span>
+                        <span>★ 4.7</span>
+                    </div>
+
+                    <h3>Jaipur</h3>
+
+                    <p>
+                        Discover royal palaces, historical
+                        forts and rich culture.
+                    </p>
+
+                    <div class="card-bottom">
+
+                        <div class="price">
+                            <small>Starting from</small>
+                            <h3>₹4,999</h3>
+                        </div>
+
+                        <a href="#packages" class="card-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Why Choose Us Section -->
+    <section class="features" id="about">
+
+        <div class="section-heading">
+
+            <span>WHY EXPLOREX?</span>
+
+            <h2>Travel With Confidence</h2>
+
+            <p>
+                We make every journey comfortable,
+                memorable and stress-free.
+            </p>
+
+        </div>
+
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">✈</div>
+                <h3>Easy Booking</h3>
+                <p>Book your favourite destinations in just a few steps.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Best Prices</h3>
+                <p>Enjoy exciting travel packages at affordable prices.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Best Destinations</h3>
+                <p>Explore amazing places around the world.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Special Offer Section -->
+    <section class="offer" id="packages">
+
+        <div class="offer-content">
+
+            <span class="offer-label">LIMITED TIME OFFER</span>
+
+            <h2>
+                Your Next Adventure
+                Starts Here!
+            </h2>
+
+            <p>
+                Get up to 30% OFF on your first travel
+                booking. Pack your bags and explore the world.
+            </p>
+
+            <a href="#destinations" class="offer-btn">
+                Book Your Trip →
+            </a>
+
+        </div>
+
+        <div class="offer-decoration"></div>
+
+    </section>
+
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+
+        <h2>Get Travel Inspiration</h2>
+
+        <p>
+            Discover new destinations and exciting travel offers.
+        </p>
+
+        <form class="newsletter-form">
+
+            <input
+                type="email"
+                placeholder="Enter your email address"
+                required>
+
+            <button type="submit">
+                Subscribe
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-about">
+
+                <h2>Explore<span>X</span></h2>
+
+                <p>
+                    Explore the world, discover new places
+                    and create memories that last forever.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="#home">Home</a>
+                <a href="#destinations">Destinations</a>
+                <a href="#packages">Packages</a>
+                <a href="#about">About Us</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Contact Us</h3>
+
+                <p>Email: hello@explorex.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>Location: India</p>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>© 2026 ExploreX. All Rights Reserved.</p>
+        </div>
+
+    </footer>
+
+</body>
+</html>
